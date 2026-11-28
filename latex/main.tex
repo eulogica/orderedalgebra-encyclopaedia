@@ -1,0 +1,68 @@
+% Ordered algebraic structures: a living, hypertextual encyclopaedia.
+% Main file for both outputs:
+%   * web: plasTeX + plastexdepgraph  (see build.sh)
+%   * PDF: pdflatex + bibtex
+% Conventions for authors (human or AI) are in ../AGENTS.md.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{depgraph}
+\usepackage{graphicx}
+% Figures: one SVG file per figure in ../figures, drawn by figures/make_figures.py.
+% build.sh copies them into _figures/ as PDF (for pdflatex) and PNG (for plasTeX);
+% the website then shows the SVG. Figures are numbered within sections.
+% The editor's monogram and emblems are images in ../images/logicartificialis,
+% taken from https://logicartificialis.org; they are not numbered figures.
+\graphicspath{{_figures/}{../images/logicartificialis/}{../images/funding/}}
+\numberwithin{figure}{section}
+% \illustrates{label,...}, inside a figure: the statements whose proofs it
+% illustrates. It prints nothing; on both websites their links name the figure.
+\newcommand{\illustrates}[1]{}
+% \emblem[height]{file}{alt text}: an image at the end of Section~\ref{sec:about}
+% (the editor's emblems, 4.5cm high, and the logos above the funding statement).
+\newcommand{\emblem}[3][4.5cm]{\includegraphics[height=#1,alt={#3}]{#2}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Ordered algebraic structures}
+\author{A living, hypertextual encyclopaedia. Editor:
+  \href{https://logicartificialis.org}{LogicArtificialis}\\[2ex]
+  \includegraphics[width=4cm,alt={The LogicArtificialis monogram: navy LA initials
+  with a gold turnstile, above the wordmark LogicArtificialis.}]{monogram}}
+\date{Prototype, version of 28 November 2026}
+
+\begin{document}
+\maketitle
+
+\input{entries/00-about}
+\input{entries/01-partially-ordered-groups}
+\input{entries/02-bi-orderable-groups}
+\input{entries/03-archimedean-groups}
+\input{entries/04-convex-subgroups}
+\input{entries/05-lattice-ordered-groups}
+\input{entries/06-left-orderable-groups}
+\input{entries/07-orderability-criteria}
+\input{entries/08-dynamical-realisation}
+\input{entries/09-conradian-orders}
+\input{entries/10-spaces-of-orders}
+\input{entries/11-group-rings}
+\input{entries/12-ordered-rings}
+\input{entries/13-ordered-fields}
+\input{entries/14-real-closed-fields}
+\input{entries/15-lattice-ordered-rings}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

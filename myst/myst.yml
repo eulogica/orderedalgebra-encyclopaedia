@@ -1,0 +1,45 @@
+# Configuration for the newer MyST engine (mystmd / Jupyter Book 2).
+# Sphinx ignores this file; mystmd ignores conf.py. Use either engine:
+#   myst start          # local preview at http://localhost:3000
+#   myst build --html   # static site in _build/html
+version: 1
+project:
+  title: Ordered algebraic structures
+  subtitle: A living, hypertextual encyclopaedia (prototype)
+  authors:
+    - name: LogicArtificialis
+  # The repository adds an "Edit this page" link to the GitHub source of every page.
+  github: https://github.com/eulogica/orderedalgebra-encyclopaedia
+  bibliography:
+    - /tmp/orderedalgebra-encyclopaedia-references.bib
+  numbering:
+    enumerator: "%s"
+  toc:
+    - file: index.md
+    - file: entries/01-partially-ordered-groups.md
+    - file: entries/02-bi-orderable-groups.md
+    - file: entries/03-archimedean-groups.md
+    - file: entries/04-convex-subgroups.md
+    - file: entries/05-lattice-ordered-groups.md
+    - file: entries/06-left-orderable-groups.md
+    - file: entries/07-orderability-criteria.md
+    - file: entries/08-dynamical-realisation.md
+    - file: entries/09-conradian-orders.md
+    - file: entries/10-spaces-of-orders.md
+    - file: entries/11-group-rings.md
+    - file: entries/12-ordered-rings.md
+    - file: entries/13-ordered-fields.md
+    - file: entries/14-real-closed-fields.md
+    - file: entries/15-lattice-ordered-rings.md
+  exclude:
+    - bibliography.md
+site:
+  template: book-theme
+  options:
+    # The editor's mark, from https://logicartificialis.org (see ../images/logicartificialis).
+    logo: ../images/logicartificialis/mark.svg
+    logo_alt: LogicArtificialis
+    favicon: ../images/logicartificialis/mark.ico
+    logo_text: Ordered algebra
+    # Styles for the links after each statement (see tools/site_map.py).
+    style: ./encyclopaedia.css
