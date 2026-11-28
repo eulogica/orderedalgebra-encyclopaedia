@@ -1,10 +1,10 @@
 # Instructions for authors and AI agents
 
 > **This wiki is moving into ModernMath (28 November 2026).** It becomes the part
-> "Ordered" of ModernMath, a living, hypertextual encyclopaedia of modern mathematics
+> "Ordered algebraic structures" of ModernMath, a living, hypertextual encyclopaedia of modern mathematics
 > at modernmath.com. Do not add or change entries in this repository. Work in the
 > repository `eulogica/topdyn-encyclopaedia` (to be renamed `eulogica/modernmath`), on the
-> branch `modernmath`, in `latex/entries/algebraic/` and `myst/algebraic/`, after reading
+> branch `modernmath`, in `latex/entries/ordered-algebra/` and `myst/ordered-algebra/`, after reading
 > MERGE-PLAN.md and AGENTS.md there. Changes made here after this notice are not carried
 > over.
 
